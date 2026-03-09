@@ -1,0 +1,23 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: nb-agent-gitops
+  description: GitOps manifests for nb-agent   
+  links:
+    - url: https://www.redhat.com/en/solutions/trusted-software-supply-chain
+      title: Trusted Secure Supply Chain 
+      icon: dashboard
+      type: admin-dashboard
+  annotations:    
+    argocd/app-selector: tssc/gitops=nb-agent
+    backstage.io/kubernetes-id: nb-agent 
+    backstage.io/techdocs-ref: dir:.
+    acs/deployment-name: nb-agent
+    acs.secured-by: "production" 
+    janus-idp.io/tekton: nb-agent
+spec:
+  type: gitops
+  owner: group:default/tssc 
+  lifecycle: experimental
+  dependsOn:
+    - component:nb-agent
