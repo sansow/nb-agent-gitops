@@ -8,6 +8,10 @@ metadata:
       title: Trusted Secure Supply Chain 
       icon: dashboard
       type: admin-dashboard
+    - title: Open in Coder
+      url: https://coder-coder.apps.cluster-cnhmj.dynamic.redhatworkshops.io/@me/${{ values.component_id }}
+      icon: dashboard
+      type: ide
   annotations:    
     argocd/app-selector: tssc/gitops=nb-agent
     backstage.io/kubernetes-id: nb-agent 
